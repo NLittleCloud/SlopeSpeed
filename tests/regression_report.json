@@ -1,0 +1,20 @@
+{
+  "model1_baseline": 0.0,
+  "model1_baseline_z": 0.0,
+  "model1_raw_residual": 0.0,
+  "model1_boundary_weight": 0.0,
+  "model1_complexity": 0.0,
+  "model1_final_residual": 0.0,
+  "model1_final_xy": 0.0,
+  "model1_final_z": 0.0,
+  "cop30_features": 0.0,
+  "cop30_prediction": 0.0,
+  "model2_v1_prediction": 0.0,
+  "model2_v33_prediction": 0.0,
+  "model2_v33_uphill_severity": 0.0,
+  "model2_v33_uphill_logits": 0.0,
+  "model2_v33_uphill_probability": 0.0,
+  "model2_2_baseline": 0.0,
+  "model2_2_residual": 0.0,
+  "model2_2_prediction": 0.0
+}

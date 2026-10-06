@@ -1,0 +1,11 @@
+numpy==2.5.3
+pandas==3.0.6
+pyarrow==25.0.1
+scipy==1.18.1
+matplotlib==3.11.2
+torch==2.11.0
+PySide6==6.11.2
+rasterio==1.5.2
+pyproj==3.8.0
+requests==2.34.2
+pyqtgraph==0.14.0

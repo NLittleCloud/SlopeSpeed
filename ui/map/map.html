@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SlopeSpeedControl Map</title>
+<link href="https://unpkg.com/maplibre-gl@5.12.0/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@5.12.0/dist/maplibre-gl.js"></script>
+<style>
+html,body,#map{margin:0;padding:0;width:100%;height:100%;overflow:hidden}
+.vehicle-marker{width:34px;height:34px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.vehicle-arrow{position:relative;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #1d8fff;box-shadow:0 2px 9px rgba(0,0,0,.35)}
+.vehicle-arrow:before{content:"";position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:12px solid #1d8fff}
+</style>
+</head>
+<body><div id="map"></div>
+<script>
+let mapLoaded=false, routePoints=[], pendingRoute=null, pendingVehicle=null, pendingProgressIndex=0;
+
+const map=new maplibregl.Map({
+ container:"map",
+ style:"https://tiles.openfreemap.org/styles/positron",
+ center:[37.6173,55.7558],zoom:14,pitch:0,bearing:0,antialias:true
+});
+map.addControl(new maplibregl.NavigationControl(),"top-right");
+
+const vehicleElement=document.createElement("div");
+vehicleElement.className="vehicle-marker";
+const vehicleArrow=document.createElement("div");
+vehicleArrow.className="vehicle-arrow";
+vehicleElement.appendChild(vehicleArrow);
+const vehicleMarker=new maplibregl.Marker({
+ element:vehicleElement,rotationAlignment:"map",pitchAlignment:"map"
+});
+
+function lineFeature(points){
+ return {type:"Feature",properties:{},geometry:{type:"LineString",coordinates:points.length>=2?points:[]}};
+}
+function emptyLine(){return lineFeature([]);}
+
+function applyRoute(points){
+ if(!mapLoaded){pendingRoute=points;return;}
+ if(!Array.isArray(points)||points.length<2)return;
+ routePoints=points;
+ const full=map.getSource("demo-route");
+ if(full)full.setData(lineFeature(routePoints));
+ const travelled=map.getSource("travelled-route");
+ if(travelled)travelled.setData(emptyLine());
+
+ vehicleMarker.setLngLat(routePoints[0]).setRotation(0).addTo(map);
+
+ const bounds=new maplibregl.LngLatBounds();
+ routePoints.forEach(p=>bounds.extend(p));
+ map.fitBounds(bounds,{padding:55,duration:700,maxZoom:15});
+ window.setRouteProgress(pendingProgressIndex);
+}
+window.setRoute=function(points){pendingRoute=points;applyRoute(points);};
+
+window.setRouteProgress=function(index){
+ pendingProgressIndex=Number(index);
+ if(!mapLoaded||routePoints.length<2)return;
+ let i=Math.round(Number(index));
+ if(!Number.isFinite(i))i=0;
+ i=Math.max(0,Math.min(i,routePoints.length-1));
+ const source=map.getSource("travelled-route");
+ if(!source)return;
+ source.setData(i<1?emptyLine():lineFeature(routePoints.slice(0,i+1)));
+};
+
+window.setVehiclePosition=function(lon,lat,heading){
+ pendingVehicle={lon:Number(lon),lat:Number(lat),heading:Number(heading)};
+ if(!mapLoaded||!Number.isFinite(pendingVehicle.lon)||!Number.isFinite(pendingVehicle.lat))return;
+ const h=Number.isFinite(pendingVehicle.heading)?pendingVehicle.heading:0;
+ vehicleMarker.setLngLat([pendingVehicle.lon,pendingVehicle.lat]).setRotation(h).addTo(map);
+};
+
+window.resetRoute=function(){
+ pendingProgressIndex=0;
+ if(!mapLoaded||!routePoints.length)return;
+ window.setRouteProgress(0);
+ vehicleMarker.setLngLat(routePoints[0]).setRotation(0).addTo(map);
+};
+
+map.on("load",()=>{
+ mapLoaded=true;
+
+ map.addSource("demo-route",{type:"geojson",data:emptyLine()});
+ // Remaining route: intentionally thin and translucent.
+ map.addLayer({
+   id:"demo-route-casing",type:"line",source:"demo-route",
+   layout:{"line-cap":"round","line-join":"round"},
+   paint:{"line-color":"#ffffff","line-width":6,"line-opacity":0.38}
+ });
+ map.addLayer({
+   id:"demo-route-line",type:"line",source:"demo-route",
+   layout:{"line-cap":"round","line-join":"round"},
+   paint:{"line-color":"#8FA6B8","line-width":4,"line-opacity":0.30}
+ });
+
+ map.addSource("travelled-route",{type:"geojson",data:emptyLine()});
+ // Travelled route: bright and clearly dominant.
+ map.addLayer({
+   id:"travelled-route-glow",type:"line",source:"travelled-route",
+   layout:{"line-cap":"round","line-join":"round"},
+   paint:{"line-color":"#ffffff","line-width":9,"line-opacity":0.92}
+ });
+ map.addLayer({
+   id:"travelled-route-line",type:"line",source:"travelled-route",
+   layout:{"line-cap":"round","line-join":"round"},
+   paint:{"line-color":"#168CFF","line-width":6,"line-opacity":1}
+ });
+
+ if(pendingRoute)applyRoute(pendingRoute);
+ if(pendingVehicle)window.setVehiclePosition(pendingVehicle.lon,pendingVehicle.lat,pendingVehicle.heading);
+});
+</script></body></html>

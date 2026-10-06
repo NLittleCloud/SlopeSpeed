@@ -1,0 +1,66 @@
+{
+  "source_split": "train",
+  "past_sequence": {
+    "features": [
+      "z_rel",
+      "dz",
+      "slope_pct"
+    ],
+    "count": 1362450,
+    "mean": [
+      -0.1244585093025385,
+      0.005255730050568887,
+      0.05249807057285709
+    ],
+    "std": [
+      4.658441901813526,
+      0.2643316370870955,
+      2.64390275670489
+    ]
+  },
+  "future_dem_sequence": {
+    "features": [
+      "dem_z_rel",
+      "dem_dz",
+      "dem_slope_30m",
+      "dem_slope_100m",
+      "relative_position"
+    ],
+    "count": 2724900,
+    "mean": [
+      0.16164747850873756,
+      0.002368760141438108,
+      0.023660729399126786,
+      0.023737807852511623,
+      0.0
+    ],
+    "std": [
+      7.485842930714782,
+      0.33480816466798563,
+      2.971857194922618,
+      2.348980766412748,
+      1.0
+    ],
+    "relative_position_normalized": false
+  },
+  "residual_targets": {
+    "features": [
+      "target_residual_slope_30m",
+      "target_residual_slope_100m"
+    ],
+    "count": 2724900,
+    "mean": [
+      0.0014570622023017917,
+      0.00152286220625017
+    ],
+    "std": [
+      2.107967375031199,
+      1.2047923051489975
+    ]
+  },
+  "target_definitions": {
+    "primary": "target_slope_30m - dem_slope_30m",
+    "auxiliary": "target_slope_100m - dem_slope_100m",
+    "reporting_units": "slope percentage points"
+  }
+}

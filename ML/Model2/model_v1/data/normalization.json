@@ -1,0 +1,51 @@
+{
+  "past_feature_names": [
+    "z_rel",
+    "dz",
+    "slope_pct",
+    "heading_sin",
+    "heading_cos",
+    "curvature"
+  ],
+  "future_feature_names": [
+    "heading_sin",
+    "heading_cos",
+    "curvature",
+    "relative_position"
+  ],
+  "target_name": "slope_pct",
+  "past": {
+    "z_rel": {
+      "mean": -0.11132242744752033,
+      "std": 4.614678797603532
+    },
+    "dz": {
+      "mean": 0.004640580153661895,
+      "std": 0.2609535044202523
+    },
+    "slope_pct": {
+      "mean": 0.046340950006663065,
+      "std": 2.6099583833928603
+    },
+    "curvature": {
+      "mean": -1.2282293055575124e-05,
+      "std": 0.006045978596573768
+    }
+  },
+  "future": {
+    "curvature": {
+      "mean": 3.2558230113936484e-06,
+      "std": 0.006000305852174153
+    }
+  },
+  "target": {
+    "slope_pct": {
+      "mean": 0.01589732341196768,
+      "std": 2.61594621296553
+    }
+  },
+  "train_window_count": 38572,
+  "seed": 42,
+  "PAST_CONTEXT": 50,
+  "FUTURE_HORIZON": 70
+}

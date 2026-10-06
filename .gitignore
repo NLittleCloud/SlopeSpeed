@@ -1,0 +1,40 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs / temporary
+*.log
+*.tmp
+*.bak
+
+# Large datasets
+Data/raw/
+Data/processed/
+Data/training/
+Data/evaluation/
+
+# ML temporary/training data
+ML/data/
+ML/**/__pycache__/
+
+# Training artifacts that are not required by runtime
+runs/
+wandb/
+lightning_logs/
+
+# Local caches
+.cache/
+README.md
