@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QMainWindow,
     QSplitter,
+    QTabWidget,
     QWidget,
 )
 
@@ -250,9 +251,9 @@ class MainWindow(QMainWindow):
             self.main_splitter
         )
 
-        self.setCentralWidget(
-            self.central_widget
-        )
+        self.lab_tabs = QTabWidget()
+        self.lab_tabs.addTab(self.central_widget, "Лабораторная 1 — управление скоростью")
+        self.setCentralWidget(self.lab_tabs)
 
         # --------------------------------------------------
         # Runtime state
@@ -265,6 +266,10 @@ class MainWindow(QMainWindow):
         self.simulation_speed = 10
 
         self.vehicle = VehicleConfig()
+
+        from RouteCntrl.widget import RouteComparisonWidget
+        self.route_comparison = RouteComparisonWidget(self.vehicle)
+        self.lab_tabs.addTab(self.route_comparison, "Лабораторная 2 — выбор маршрута")
 
         self.fuel_times = []
         self.fuel_current = []
@@ -287,6 +292,9 @@ class MainWindow(QMainWindow):
 
         self.timer.timeout.connect(
             self._simulation_step
+        )
+        self.lab_tabs.currentChanged.connect(
+            lambda index: self.pause_simulation() if index == 1 else None
         )
 
         # --------------------------------------------------
